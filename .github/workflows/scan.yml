@@ -1,0 +1,16 @@
+name: football-scan
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.FOOTBALL_DATA_TOKEN }}" > football_token.txt
+      - run: python3 scan_football.py > out.txt 2>&1 || true
+      - if: always()
+        run: |
+          head -c 3900 out.txt > tg.txt
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode "text@tg.txt"
