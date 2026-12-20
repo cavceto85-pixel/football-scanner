@@ -13,4 +13,4 @@ jobs:
       - if: always()
         run: |
           head -c 3900 out.txt > tg.txt
-          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d "chat_id=${{ secrets.1416922313 }}" --data-urlencode "text@tg.txt"
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" -d "chat_id=${{ secrets.TELEGRAM_CHAT_ID }}" --data-urlencode "text@tg.txt"
